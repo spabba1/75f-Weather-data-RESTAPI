@@ -1,0 +1,16 @@
+@base = http://localhost:5080
+
+### First call creates the observation. Repeating it returns 200.
+POST {{base}}/stations/dfw/observations
+Content-Type: application/json
+
+{"observedAt":"2026-06-01T00:00:00Z","temperatureC":22,"humidity":45}
+
+### A different value at the same timestamp returns 409.
+POST {{base}}/stations/dfw/observations
+Content-Type: application/json
+
+{"observedAt":"2026-06-01T00:00:00Z","temperatureC":23,"humidity":45}
+
+### Daily summary
+GET {{base}}/stations/dfw/summary?from=2026-06-01T00:00:00Z&to=2026-06-02T00:00:00Z
